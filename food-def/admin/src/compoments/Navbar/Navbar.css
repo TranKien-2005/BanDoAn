@@ -1,0 +1,72 @@
+:root {
+    --primary-color: #e74c3c; 
+    --navbar-bg: #ffffff;
+    --shadow-color: rgba(0, 0, 0, 0.08);
+}
+
+.admin-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    height: 70px; 
+    background-color: var(--navbar-bg);
+    box-shadow: 0 4px 6px var(--shadow-color); 
+    position: sticky; 
+    top: 0;
+    z-index: 100; 
+}
+
+.navbar-left .logo {
+    width: 100px; 
+}
+
+.navbar-center {
+    flex-grow: 1; 
+    display: flex;
+    justify-content: center;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    width: 400px;
+    background-color: #f7f7f7; 
+    border-radius: 25px;
+    padding: 5px 15px;
+    border: 1px solid #ddd;
+}
+
+.search-box input[type="text"] {
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 8px 10px;
+    width: 100%;
+    font-size: 14px;
+}
+
+.search-icon {
+    color: #888;
+    margin-right: 10px;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.profile-avatar {
+    width: 40px; 
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.2s;
+    object-fit: cover; 
+    border: 2px solid var(--primary-color); 
+}
+
+.profile-avatar:hover {
+    transform: scale(1.05);
+}

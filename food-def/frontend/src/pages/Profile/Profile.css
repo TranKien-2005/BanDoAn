@@ -1,0 +1,314 @@
+.profile-container {
+    display: flex;
+    gap: 25px;
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.profile-loading {
+    text-align: center;
+    padding: 50px;
+}
+
+/* Sidebar */
+.profile-sidebar {
+    width: 240px;
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    height: fit-content;
+}
+
+.profile-avatar-box {
+    text-align: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 15px;
+}
+
+.avatar-initial {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 0 auto 10px;
+}
+
+.profile-avatar-box h3 {
+    font-size: 16px;
+    margin: 0;
+}
+
+.profile-avatar-box p {
+    font-size: 12px;
+    color: #888;
+    margin: 5px 0 0;
+}
+
+.profile-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.profile-menu li {
+    padding: 12px 15px;
+    cursor: pointer;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.profile-menu li:hover {
+    background: #f5f5f5;
+}
+
+.profile-menu li.active {
+    background: #ff6347;
+    color: white;
+}
+
+.profile-menu li.logout {
+    color: #e74c3c;
+    margin-top: 10px;
+}
+
+/* Content */
+.profile-content {
+    flex: 1;
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.tab-content h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* Info Grid - Ô riêng biệt */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 15px;
+}
+
+.info-box {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+}
+
+.info-box label {
+    display: block;
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.info-box input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.info-box input:disabled {
+    background: #eee;
+    color: #999;
+}
+
+.info-box input:focus {
+    outline: none;
+    border-color: #ff6347;
+}
+
+.info-box button {
+    background: #ff6347;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.info-box .hint {
+    font-size: 11px;
+    color: #999;
+}
+
+/* Address Grid */
+.address-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.address-box {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+    position: relative;
+}
+
+.address-box.default {
+    border-color: #ff6347;
+    background: #fff5f3;
+}
+
+.address-header {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.address-header .label {
+    background: #ddd;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+.address-header .badge {
+    background: #ff6347;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+.address-box p {
+    margin: 4px 0;
+    font-size: 13px;
+    color: #555;
+}
+
+.address-box .btn-delete {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.address-box.add-new {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 120px;
+    border: 2px dashed #ccc;
+    background: transparent;
+    cursor: pointer;
+    color: #888;
+}
+
+.address-box.add-new:hover {
+    border-color: #ff6347;
+    color: #ff6347;
+}
+
+.address-box.form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.address-box.form input,
+.address-box.form select {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.address-box.form label {
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.address-box.form .btns {
+    display: flex;
+    gap: 8px;
+}
+
+.address-box.form button {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.address-box.form button:first-child {
+    background: #ff6347;
+    color: white;
+}
+
+.address-box.form button.cancel {
+    background: #ddd;
+    color: #333;
+}
+
+/* Points */
+.points-display {
+    text-align: center;
+    padding: 30px;
+    background: linear-gradient(135deg, #ff6347, #ff8c00);
+    border-radius: 12px;
+    color: white;
+    margin-bottom: 15px;
+}
+
+.points-big {
+    font-size: 56px;
+    font-weight: bold;
+}
+
+.points-info {
+    text-align: center;
+    color: #666;
+    font-size: 13px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .profile-container {
+        flex-direction: column;
+    }
+    .profile-sidebar {
+        width: 100%;
+    }
+    .profile-menu {
+        display: flex;
+        overflow-x: auto;
+        gap: 5px;
+    }
+    .profile-menu li {
+        white-space: nowrap;
+        margin-bottom: 0;
+    }
+}

@@ -1,0 +1,199 @@
+.cart{
+    margin-top: 100px;
+}
+.cart-items-title{
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr 1fr 1fr 0.5fr;
+    align-items: center;
+    color: grey;
+    font-size: max(1vw,12px);
+}
+.cart-items-item{
+    margin: 10px 0px;
+    color: black;
+}
+.cart-items-item img{
+    width: 50px;
+}
+.cart hr{
+    height: 1px;
+    background-color: #e2e2e2;
+    border: none;
+}
+.cart-items-item .cross{
+    cursor: pointer;
+}
+.cart-bottom{
+    margin-top: 80px;
+    display: flex;
+    justify-content: space-between;
+    gap: max(12vw,20px);
+}
+.cart-total{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.cart-total-details{
+    display: flex;
+    justify-content: space-between;
+    color: #555;
+}
+.cart-total hr{
+    margin: 10px 0px;
+}
+.cart-total button{
+    border: none;
+    color: white;
+    background-color: tomato;
+    width: max(15vw,200px);
+    padding: 12px 0px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.cart-promocode{
+    flex: 1;
+}
+.cart-promocode p{
+    color: #555;
+}
+.cart-promocode-input{
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #eaeaea;
+    border-radius: 4px;
+}
+.cart-promocode-input input{
+    background: transparent;
+    border: none;
+    outline: none;
+    padding-left: 10px;
+}
+.cart-promocode-input button{
+    width: max(10vw,150px);
+    padding: 12px 5px;
+    background-color: black;
+    border: none;
+    color: white;
+    border-radius: 4px;
+}
+@media (max-width:750px) {
+    .cart-bottom{
+        flex-direction: column-reverse;
+    }
+    .cart-promocode{
+        justify-content: start;
+    }
+}
+
+/* Vouch
+er Styles */
+.cart-total-details.discount {
+    color: #4caf50;
+}
+
+.free-ship {
+    color: #4caf50;
+    font-weight: 600;
+}
+
+.free-ship s {
+    color: #999;
+    margin-right: 5px;
+}
+
+.promo-error {
+    color: #e53935;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.applied-voucher {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #e8f5e9;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-top: 10px;
+    border: 1px solid #4caf50;
+}
+
+.voucher-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.voucher-code {
+    font-weight: 600;
+    color: #2e7d32;
+}
+
+.voucher-desc {
+    font-size: 12px;
+    color: #666;
+}
+
+.btn-remove {
+    background: #ffebee;
+    color: #c62828;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.available-vouchers {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px dashed #ddd;
+}
+
+.voucher-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.voucher-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.voucher-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    background: #f5f5f5;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.voucher-item:hover {
+    background: #fff3e0;
+    border: 1px solid #ff9800;
+}
+
+.voucher-item .code {
+    font-weight: 600;
+    color: tomato;
+    font-size: 13px;
+}
+
+.voucher-item .desc {
+    font-size: 12px;
+    color: #666;
+}
+
+.cart-total button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

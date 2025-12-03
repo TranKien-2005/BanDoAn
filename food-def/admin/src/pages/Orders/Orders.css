@@ -1,0 +1,232 @@
+.order-add {
+    width: 70%;
+    margin-left: max(5vw, 25px);
+    margin-top: 50px;
+    color: #49557e;
+    font-size: 16px;
+}
+
+.new-order-badge {
+    background-color: #ff4545;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    margin-left: 10px;
+}
+
+/* Search */
+.order-search {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.order-search input {
+    flex: 1;
+    max-width: 350px;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.order-search input:focus {
+    outline: none;
+    border-color: tomato;
+}
+
+.order-search button {
+    padding: 12px 20px;
+    background: tomato;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.order-search button:hover {
+    background: #e53935;
+}
+
+.order-search .btn-clear {
+    background: #757575;
+}
+
+.search-result {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f0f8ff;
+    border-radius: 8px;
+}
+
+.search-result h4 {
+    margin: 0 0 15px 0;
+    color: #1565c0;
+}
+
+.order-item.highlight {
+    border: 2px solid #1565c0;
+    background: #e3f2fd;
+}
+
+.order-code {
+    color: tomato;
+    font-size: 14px;
+    margin-bottom: 8px !important;
+}
+
+.order-list {
+    margin-top: 30px;
+}
+
+.order-item {
+    display: grid;
+    grid-template-columns: 0.5fr 2fr 1fr 1fr 1fr; 
+    align-items: start; 
+    gap: 30px;
+    padding: 15px 0px;
+    color: #505050;
+    border: 1px solid #e2e2e2;
+    margin-bottom: 20px;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.order-item img {
+    width: 50px;
+}
+
+.order-item div {
+    display: flex;
+    flex-direction: column;
+}
+
+.order-item p {
+    margin-bottom: 4px; 
+}
+
+.order-item-food {
+    font-weight: 500;
+    color: #6d6d6d;
+}
+
+.order-item-address {
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 10px;
+}
+
+.order-item select {
+    background-color: #ffe8e8;
+    border: 1px solid #ff4545;
+    color: #ff4545;
+    padding: 10px;
+    border-radius: 4px;
+    outline: none;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    margin: 30px auto;
+    padding-bottom: 30px;
+    max-width: fit-content;
+}
+
+.pagination-btn {
+    padding: 8px 12px;
+    border: 1px solid #e2e2e2;
+    background-color: #fff;
+    color: #505050;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    min-width: 40px;
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background-color: #ff6347;
+    color: white;
+    border-color: #ff6347;
+}
+
+.pagination-btn.active {
+    background-color: #ff6347;
+    color: white;
+    border-color: #ff6347;
+}
+
+.pagination-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+    .order-add {
+        width: 90%;
+        margin: 50px auto;
+    }
+    .order-item {
+        grid-template-columns: 1fr 2fr 1fr;
+        gap: 15px;
+    }
+    .order-item p:nth-child(3),
+    .order-item p:nth-child(4) {
+        display: none;
+    }
+    .pagination {
+        flex-wrap: wrap;
+    }
+}
+/* Canc
+elled Orders */
+.order-item.cancelled-order {
+    background-color: #ffebee;
+    border-color: #e53935;
+    opacity: 0.85;
+}
+
+.cancelled-badge {
+    background-color: #e53935;
+    color: white;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    margin-left: 10px;
+    font-weight: 600;
+}
+
+.cancel-info {
+    margin-top: 12px;
+    padding: 10px;
+    background-color: #fff3e0;
+    border-left: 3px solid #ff9800;
+    border-radius: 4px;
+}
+
+.cancel-reason {
+    color: #d84315;
+    font-size: 14px;
+    margin-bottom: 5px !important;
+}
+
+.cancel-meta {
+    color: #757575;
+    font-size: 12px;
+    margin: 0 !important;
+}
+
+.order-item select:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

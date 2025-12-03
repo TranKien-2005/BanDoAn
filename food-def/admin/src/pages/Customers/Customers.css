@@ -1,0 +1,15 @@
+.page-container {
+    padding: 20px;
+    color: #49557e;
+}
+
+.page-container h2 {
+    margin-bottom: 10px;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.page-container p {
+    margin-bottom: 20px;
+    color: #6d6d6d;
+}
