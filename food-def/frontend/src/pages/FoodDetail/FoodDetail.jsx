@@ -1,3 +1,9 @@
+/**
+ * FOOD DETAIL - Trang chi tiết món ăn
+ * Hiển thị: hình ảnh, thông tin, đánh giá, món liên quan
+ * Chức năng: thêm vào giỏ, viết đánh giá, xem reviews
+ */
+
 import { useState, useEffect, useContext } from 'react';
 import { useParams } from 'react-router-dom';
 import './FoodDetail.css';

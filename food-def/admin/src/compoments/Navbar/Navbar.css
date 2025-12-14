@@ -70,3 +70,54 @@
 .profile-avatar:hover {
     transform: scale(1.05);
 }
+
+/* U
+ser info styles */
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.user-name {
+    font-weight: 600;
+    color: #333;
+    font-size: 14px;
+}
+
+.user-role {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+.user-role.admin {
+    background: #e3f2fd;
+    color: #1976d2;
+}
+
+.user-role.staff {
+    background: #fff3e0;
+    color: #f57c00;
+}
+
+.logout-btn {
+    padding: 8px 16px;
+    background: #f44336;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background 0.2s;
+}
+
+.logout-btn:hover {
+    background: #d32f2f;
+}

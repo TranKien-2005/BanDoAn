@@ -1,3 +1,8 @@
+/**
+ * PROFILE CONTROLLER - Quản lý hồ sơ người dùng
+ * Xử lý: cập nhật thông tin, quản lý địa chỉ, sở thích
+ */
+
 import userModel from "../models/userModel.js";
 
 // Lấy thông tin profile

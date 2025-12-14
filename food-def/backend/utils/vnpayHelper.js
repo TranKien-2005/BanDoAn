@@ -1,3 +1,8 @@
+/**
+ * VNPAY HELPER - Tiện ích tích hợp VNPay
+ * Xử lý: tạo URL thanh toán, xác thực callback, mã hóa
+ */
+
 import crypto from 'crypto';
 import querystring from 'querystring';
 

@@ -1,3 +1,9 @@
+/**
+ * REPORTS - Trang báo cáo doanh thu
+ * Hiển thị: thống kê theo tháng, chi tiết hóa đơn, phân trang
+ * Chức năng: lọc theo thời gian, tính tổng doanh thu
+ */
+
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { toast } from 'react-toastify';

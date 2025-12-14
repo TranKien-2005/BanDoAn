@@ -1,3 +1,9 @@
+/**
+ * LIST ADMIN - Trang danh sách món ăn
+ * Hiển thị: danh sách món ăn, tìm kiếm, phân trang
+ * Chức năng: xóa món ăn, chỉnh sửa thông tin
+ */
+
 import React, { useEffect, useState } from "react";
 import "./List.css";
 import axios from "axios";

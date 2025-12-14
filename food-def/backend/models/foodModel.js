@@ -1,3 +1,8 @@
+/**
+ * FOOD MODEL - Schema món ăn
+ * Lưu trữ: mã món, tên, mô tả, giá, hình ảnh, danh mục
+ */
+
 import mongoose from "mongoose";
 
 const foodSchema = new mongoose.Schema({

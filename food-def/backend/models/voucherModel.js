@@ -1,3 +1,8 @@
+/**
+ * VOUCHER MODEL - Schema mã giảm giá
+ * Lưu trữ: mã, loại giảm giá, điều kiện, thời hạn
+ */
+
 import mongoose from "mongoose";
 
 const voucherSchema = new mongoose.Schema({

@@ -1,3 +1,8 @@
+/**
+ * VOUCHER CONTROLLER - Quản lý mã giảm giá
+ * Xử lý: tạo voucher, áp dụng, kiểm tra hợp lệ
+ */
+
 import voucherModel from "../models/voucherModel.js";
 
 // Tạo voucher mới

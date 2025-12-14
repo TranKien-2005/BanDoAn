@@ -1,3 +1,9 @@
+/**
+ * CHAT BOX - Widget chat hỗ trợ khách hàng
+ * Hiển thị: cửa sổ chat, tin nhắn real-time, bot tự động
+ * Chức năng: gửi tin nhắn, nhận phản hồi từ admin
+ */
+
 import { useState, useEffect, useRef, useContext } from 'react';
 import { io } from 'socket.io-client';
 import axios from 'axios';

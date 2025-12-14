@@ -1,3 +1,9 @@
+/**
+ * FOOD ITEM - Component hiển thị món ăn
+ * Hiển thị: hình ảnh, tên, giá, mô tả, nút thêm/bớt
+ * Chức năng: thêm vào giỏ hàng, xem chi tiết
+ */
+
 import React, { useContext } from 'react'
 import { Link } from 'react-router-dom'
 import './FoodItem.css'

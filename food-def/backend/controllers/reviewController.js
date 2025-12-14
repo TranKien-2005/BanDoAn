@@ -1,3 +1,8 @@
+/**
+ * REVIEW CONTROLLER - Quản lý đánh giá sản phẩm
+ * Xử lý: tạo đánh giá, kiểm duyệt nội dung, lấy danh sách
+ */
+
 import reviewModel from "../models/reviewModel.js";
 import orderModel from "../models/orderModel.js";
 import foodModel from "../models/foodModel.js";
@@ -18,34 +23,46 @@ const moderateContent = (text) => {
     return { isValid: true };
 };
 
-// Tạo review mới
+// Tạo review mới - cho phép đánh giá nhiều lần (mỗi đơn hàng 1 lần)
 const createReview = async (req, res) => {
     try {
         const { foodId, orderId, rating, comment, tags, images } = req.body;
         
         let isVerified = false;
         
-        // Nếu có orderId và không phải "general", kiểm tra đơn hàng
+        // Nếu có orderId, kiểm tra đơn hàng
         if (orderId && orderId !== "general") {
             const order = await orderModel.findOne({
                 _id: orderId,
                 userId: req.body.userId,
-                status: "Đã giao hàng"
+                status: { $in: ["Đã giao", "Hoàn thành"] }
             });
             
-            if (order) {
-                isVerified = true; // Đánh giá từ đơn đã mua
+            if (!order) {
+                return res.json({ success: false, message: "Đơn hàng không hợp lệ hoặc chưa được giao" });
             }
-        }
-        
-        // Kiểm tra đã review món này chưa (chỉ cho phép 1 review/user/food)
-        const existingReview = await reviewModel.findOne({
-            userId: req.body.userId,
-            foodId: foodId
-        });
-        
-        if (existingReview) {
-            return res.json({ success: false, message: "Bạn đã đánh giá món này rồi" });
+            
+            // Kiểm tra đơn hàng này đã được đánh giá chưa
+            if (order.isReviewed) {
+                return res.json({ success: false, message: "Đơn hàng này đã được đánh giá" });
+            }
+            
+            isVerified = true; // Đánh giá từ đơn đã mua
+            
+            // Đánh dấu đơn hàng đã được đánh giá
+            order.isReviewed = true;
+            await order.save();
+        } else {
+            // Nếu không có orderId, kiểm tra đã review món này chưa (chỉ cho phép 1 review/user/food nếu không có đơn)
+            const existingReview = await reviewModel.findOne({
+                userId: req.body.userId,
+                foodId: foodId,
+                orderId: null
+            });
+            
+            if (existingReview) {
+                return res.json({ success: false, message: "Bạn đã đánh giá món này rồi" });
+            }
         }
         
         // Kiểm duyệt nội dung
