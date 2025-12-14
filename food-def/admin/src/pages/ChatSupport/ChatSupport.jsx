@@ -1,3 +1,9 @@
+/**
+ * CHAT SUPPORT ADMIN - Trang hỗ trợ khách hàng
+ * Hiển thị: danh sách chat, tin nhắn real-time, thông tin khách
+ * Chức năng: trả lời chat, gửi voucher, tra cứu đơn hàng, gắn tag
+ */
+
 import { useState, useEffect, useRef } from 'react';
 import { io } from 'socket.io-client';
 import axios from 'axios';

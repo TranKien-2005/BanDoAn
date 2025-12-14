@@ -1,3 +1,9 @@
+/**
+ * ORDERS ADMIN - Trang quản lý đơn hàng
+ * Hiển thị: danh sách đơn hàng, trạng thái, phân trang
+ * Chức năng: cập nhật trạng thái, xem chi tiết, tìm kiếm
+ */
+
 import React, { useState, useEffect } from 'react';
 import './Orders.css';
 import axios from 'axios';
@@ -17,17 +23,23 @@ const Orders = ({ url }) => {
         try {
             const response = await axios.get(url+"/api/order/list");
             if (response.data.success) {
-                // Sắp xếp: Đang xử lý > Đang giao hàng > Đã giao hàng
+                // Sắp xếp theo trạng thái mới
                 // Trong cùng trạng thái, đơn mới nhất lên trước
                 const getStatusPriority = (status) => {
                     const s = (status || '').toLowerCase();
-                    // Đang xử lý (ưu tiên cao nhất)
-                    if (s.includes('xử lý') || s.includes('processing') || s.includes('food processing')) return 1;
-                    // Đang giao hàng
-                    if (s.includes('đang giao') || s.includes('out for delivery') || s.includes('shipping')) return 2;
-                    // Đã giao hàng (ưu tiên thấp nhất)
-                    if (s.includes('đã giao') || s.includes('delivered') || s.includes('completed')) return 3;
-                    return 1; // Mặc định coi như đang xử lý
+                    // Xác nhận đơn hàng (ưu tiên cao nhất)
+                    if (s.includes('xác nhận đơn hàng')) return 1;
+                    // Đã xác nhận
+                    if (s.includes('đã xác nhận')) return 2;
+                    // Chờ lấy đồ ăn
+                    if (s.includes('chờ lấy đồ ăn')) return 3;
+                    // Đang giao
+                    if (s.includes('đang giao')) return 4;
+                    // Đã giao
+                    if (s.includes('đã giao')) return 5;
+                    // Đã hủy (ưu tiên thấp nhất)
+                    if (s.includes('hủy')) return 6;
+                    return 1; // Mặc định
                 };
                 
                 const sortedOrders = [...response.data.data].sort((a, b) => {
@@ -178,9 +190,12 @@ const Orders = ({ url }) => {
                             onChange={(event) => statusHandler(event, searchResult._id)} 
                             value={searchResult.status}
                         >
-                            <option value="Đang xử lý">Đang xử lý</option>
-                            <option value="Đang giao hàng">Đang giao hàng</option>
-                            <option value="Đã giao hàng">Đã giao hàng</option>
+                            <option value="Xác nhận đơn hàng">Xác nhận đơn hàng</option>
+                            <option value="Đã xác nhận">Đã xác nhận</option>
+                            <option value="Chờ lấy đồ ăn">Chờ lấy đồ ăn</option>
+                            <option value="Đang giao">Đang giao</option>
+                            <option value="Đã giao">Đã giao</option>
+                            <option value="Hoàn thành">Hoàn thành</option>
                         </select>
                     </div>
                 </div>
@@ -232,9 +247,12 @@ const Orders = ({ url }) => {
                             value={order.status}
                             disabled={order.isCancelled}
                         >
-                            <option value="Đang xử lý">Đang xử lý</option>
-                            <option value="Đang giao hàng">Đang giao hàng</option>
-                            <option value="Đã giao hàng">Đã giao hàng</option>
+                            <option value="Xác nhận đơn hàng">Xác nhận đơn hàng</option>
+                            <option value="Đã xác nhận">Đã xác nhận</option>
+                            <option value="Chờ lấy đồ ăn">Chờ lấy đồ ăn</option>
+                            <option value="Đang giao">Đang giao</option>
+                            <option value="Đã giao">Đã giao</option>
+                            <option value="Hoàn thành">Hoàn thành</option>
                             {order.isCancelled && <option value="Đã hủy">Đã hủy</option>}
                         </select>
                     </div>

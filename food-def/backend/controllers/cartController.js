@@ -1,6 +1,11 @@
+/**
+ * CART CONTROLLER - Quản lý giỏ hàng
+ * Xử lý: thêm món, xóa món, lấy giỏ hàng
+ */
+
 import userModel from "../models/userModel.js"
 
-
+// Thêm món vào giỏ hàng
 const addToCart = async (req,res) => {
     try {
         let userData = await userModel.findById(req.body.userId);
